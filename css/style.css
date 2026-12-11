@@ -228,6 +228,7 @@
     .hero-actions{flex-wrap:nowrap;gap:10px;}
     .hero-actions .btn{flex:1 1 0;justify-content:center;text-align:center;padding:13px 12px;font-size:.88rem;line-height:1.25;}
     .hero .hero-facts{display:none;}
+    .about{padding-top:32px;}  /* Handy: Bild unter dem Hero näher heranrücken */
   }
 
   section{padding:96px 0;}
