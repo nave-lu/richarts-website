@@ -101,6 +101,23 @@
   document.addEventListener('click', function(){ closeLangs(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLangs(); });
 
+  // Geschichte: goldene Linie füllt sich beim Scrollen
+  var timeline = document.querySelector('.timeline');
+  if(timeline){
+    var tlTicking = false;
+    var updateTimeline = function(){
+      var r = timeline.getBoundingClientRect();
+      var p = (window.innerHeight * 0.6 - r.top) / r.height;
+      timeline.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(4));
+      tlTicking = false;
+    };
+    window.addEventListener('scroll', function(){
+      if(!tlTicking){ tlTicking = true; requestAnimationFrame(updateTimeline); }
+    }, {passive:true});
+    window.addEventListener('resize', updateTimeline);
+    updateTimeline();
+  }
+
   // Lightbox (Projektfotos vergrössern)
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');
