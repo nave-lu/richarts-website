@@ -166,7 +166,7 @@
   /* Split-Hero: links Text mit grossem Logo, rechts Werkstattfoto */
   .hero{
     display:grid;
-    grid-template-columns:1.05fr 1fr;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
     min-height:100vh;
     padding:0;
     background:var(--cream);
@@ -179,6 +179,8 @@
   @media(min-width:901px){ .hero-content{padding-top:110px;} }
   .hero-logo{width:240px;max-width:70%;height:auto;margin-bottom:32px;}
   .hero-content h1{font-size:clamp(2.6rem, 4.4vw, 4.2rem);line-height:1.08;margin-top:14px;max-width:560px;}
+  /* Luxemburgisch: "Schräineraarbechten" ist ein sehr langes Wort, Schrift etwas kleiner, damit es nie unter das Foto läuft */
+  html[lang="lb"] .hero-content h1{font-size:clamp(2.4rem, 3.4vw, 3.15rem);max-width:none;}
   .hero-content .eyebrow{display:flex;align-items:center;gap:14px;}
   .hero-content .eyebrow::before{content:"";width:40px;height:1px;background:var(--gold);}
   /* Einblenden beim Laden: links gestaffelt, Foto öffnet sich von rechts */
@@ -528,6 +530,7 @@
     .hero{min-height:0;}
     .hero-content{padding-top:28px;padding-bottom:40px;}
     .hero-content h1{font-size:clamp(1.8rem, 8vw, 2.4rem);overflow-wrap:break-word;}
+    html[lang="lb"] .hero-content h1{font-size:clamp(1.7rem, 7.4vw, 2.4rem);}
     .hero-actions{margin-top:22px;}
     .hero-facts{
       display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;
