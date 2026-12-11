@@ -293,12 +293,18 @@
     var markOnPhoto = function(){
       if(!heroPhoto) return;
       var photoLeft = heroPhoto.getBoundingClientRect().left;
-      hdr.querySelectorAll('nav.links a, .nav-cta > *').forEach(function(el){
+      hdr.querySelectorAll('.nav-cta > *').forEach(function(el){  // Menüpunkte links stehen immer auf hellem Grund
         var r = el.getBoundingClientRect();
         el.classList.toggle('on-photo', r.width > 0 && r.left + r.width / 2 > photoLeft);
       });
     };
     markOnPhoto();
+    // Weisse Schrift erst zeigen, wenn das Foto fertig eingeblendet ist
+    var heroReady = function(){ document.body.classList.add('hero-ready'); };
+    if(heroPhoto && getComputedStyle(heroPhoto).animationName !== 'none'){
+      heroPhoto.addEventListener('animationend', heroReady, {once:true});
+      setTimeout(heroReady, 1600);
+    } else { heroReady(); }
     window.addEventListener('resize', markOnPhoto);
     window.addEventListener('load', markOnPhoto);
     if(document.fonts && document.fonts.ready){ document.fonts.ready.then(markOnPhoto); }

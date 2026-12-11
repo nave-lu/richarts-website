@@ -84,13 +84,14 @@
     body:has(.hero) header.logo-hidden .logo{max-width:0;}
     body:has(.hero) header.logo-hidden nav.links{margin-left:0;}
   }
-  /* was oben auf dem Foto liegt (.on-photo per main.js), wird weiss, solange die Leiste fehlt */
+  /* was oben auf dem Foto liegt (.on-photo per main.js), wird weiss, solange die Leiste fehlt –
+     erst wenn das Foto fertig eingeblendet ist (body.hero-ready), damit nie weiss auf hell steht */
   nav.links a,.phone-line,.phone-line .num,.lang-current,.nav-cta .btn-outline,.menu-btn{transition:color .3s ease, border-color .3s ease, background-color .3s ease;}
-  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .on-photo{text-shadow:0 1px 8px rgba(0,0,0,.45);}
-  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) :is(nav.links a,.phone-line,.phone-line .num,.menu-btn).on-photo,
-  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .phone-line.on-photo .num{color:#fff;}
-  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .lang-switch.on-photo .lang-current{color:#fff;border-color:rgba(255,255,255,.6);}
-  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .btn-outline.on-photo{color:#fff;border-color:rgba(255,255,255,.8);}
+  body.hero-ready header:not(.scrolled):not(:has(.mobile-panel.open)) .on-photo{text-shadow:0 1px 8px rgba(0,0,0,.45);}
+  body.hero-ready header:not(.scrolled):not(:has(.mobile-panel.open)) :is(nav.links a,.phone-line,.phone-line .num,.menu-btn).on-photo,
+  body.hero-ready header:not(.scrolled):not(:has(.mobile-panel.open)) .phone-line.on-photo .num{color:#fff;}
+  body.hero-ready header:not(.scrolled):not(:has(.mobile-panel.open)) .lang-switch.on-photo .lang-current{color:#fff;border-color:rgba(255,255,255,.6);}
+  body.hero-ready header:not(.scrolled):not(:has(.mobile-panel.open)) .btn-outline.on-photo{color:#fff;border-color:rgba(255,255,255,.8);}
   nav.links a{font-size:.92rem;font-weight:500;color:var(--ink-soft);transition:color .15s;}
   nav.links a:hover{color:var(--wood-dark);}
   .nav-cta{display:flex;align-items:center;gap:18px;}
