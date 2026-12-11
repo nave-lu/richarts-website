@@ -21,7 +21,8 @@
     margin:0;
     font-family:'Outfit',system-ui,sans-serif;
     color:var(--ink);
-    background:var(--cream);
+    /* Grundfarbe braun (manche Browser nehmen sie fürs Überscrollen), sichtbar bleibt creme bis zum Footer */
+    background:#241811 linear-gradient(var(--cream),var(--cream)) no-repeat top/100% calc(100% - 120px);
     line-height:1.6;
   }
   h1,h2,h3,.serif{
