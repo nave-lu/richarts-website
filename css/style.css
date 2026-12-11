@@ -13,7 +13,10 @@
     --shadow: 0 20px 40px -20px rgba(61,43,31,0.35);
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;
+    /* Überscrollen (Trackpad/Handy): oben hell, unten braun wie der Footer.
+       Obere Bildschirmhälfte creme, Rest braun; "fixed" hält das am Bildschirm fest */
+    background:#241811 linear-gradient(#f7f2ea,#f7f2ea) no-repeat 0 0/100% 50%;background-attachment:fixed;}
   body{
     margin:0;
     font-family:'Outfit',system-ui,sans-serif;
@@ -512,6 +515,7 @@
     .gallery-grid .g1,.gallery-grid .g6{grid-column:span 2;}
     .steps{grid-template-columns:1fr 1fr;}
     .contact-grid{grid-template-columns:1fr;}
+    .contact-grid>form{order:-1;}  /* Handy: Anfrageformular vor den Adressen */
     .footer-grid{grid-template-columns:1fr 1fr;}
   }
   @media(max-width:600px){

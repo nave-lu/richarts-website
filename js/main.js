@@ -59,13 +59,6 @@
     });
   }
 
-  // Überscrollen am Seitenende (Trackpad/Handy) soll braun wie der Footer sein, oben bleibt es hell
-  var setOverscrollColor = function(){
-    document.documentElement.style.backgroundColor = window.scrollY > window.innerHeight / 2 ? '#241811' : '';
-  };
-  window.addEventListener('scroll', setOverscrollColor, {passive:true});
-  setOverscrollColor();
-
   // Sprachwahl als Dropdown: nur aktuelle Sprache zeigen, Klick öffnet die Liste
   var langNames = {DE:'Deutsch', FR:'Français', EN:'English', LU:'Lëtzebuergesch'};
   var chevron = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
