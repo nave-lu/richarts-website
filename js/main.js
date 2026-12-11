@@ -299,12 +299,6 @@
       });
     };
     markOnPhoto();
-    // Weisse Schrift erst zeigen, wenn das Foto fertig eingeblendet ist
-    var heroReady = function(){ document.body.classList.add('hero-ready'); };
-    if(heroPhoto && getComputedStyle(heroPhoto).animationName !== 'none'){
-      heroPhoto.addEventListener('animationend', heroReady, {once:true});
-      setTimeout(heroReady, 1600);
-    } else { heroReady(); }
     window.addEventListener('resize', markOnPhoto);
     window.addEventListener('load', markOnPhoto);
     if(document.fonts && document.fonts.ready){ document.fonts.ready.then(markOnPhoto); }

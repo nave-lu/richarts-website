@@ -84,14 +84,18 @@
     body:has(.hero) header.logo-hidden .logo{max-width:0;}
     body:has(.hero) header.logo-hidden nav.links{margin-left:0;}
   }
-  /* was oben auf dem Foto liegt (.on-photo per main.js), wird weiss, solange die Leiste fehlt –
-     erst wenn das Foto fertig eingeblendet ist (body.hero-ready), damit nie weiss auf hell steht */
+  /* was oben auf dem Foto liegt (.on-photo per main.js), wird weiss, solange die Leiste fehlt.
+     Diese Elemente erscheinen erst, wenn das Foto eingeblendet ist – so steht nie weiss auf hell */
+  @media (prefers-reduced-motion:no-preference){
+    body:has(.hero) .nav-cta>*{animation:heroFadeIn .5s 1.15s ease both;}
+  }
+  @keyframes heroFadeIn{from{opacity:0}}
   nav.links a,.phone-line,.phone-line .num,.lang-current,.nav-cta .btn-outline,.menu-btn{transition:color .3s ease, border-color .3s ease, background-color .3s ease;}
-  body.hero-ready header:not(.scrolled):not(:has(.mobile-panel.open)) .on-photo{text-shadow:0 1px 8px rgba(0,0,0,.45);}
-  body.hero-ready header:not(.scrolled):not(:has(.mobile-panel.open)) :is(nav.links a,.phone-line,.phone-line .num,.menu-btn).on-photo,
-  body.hero-ready header:not(.scrolled):not(:has(.mobile-panel.open)) .phone-line.on-photo .num{color:#fff;}
-  body.hero-ready header:not(.scrolled):not(:has(.mobile-panel.open)) .lang-switch.on-photo .lang-current{color:#fff;border-color:rgba(255,255,255,.6);}
-  body.hero-ready header:not(.scrolled):not(:has(.mobile-panel.open)) .btn-outline.on-photo{color:#fff;border-color:rgba(255,255,255,.8);}
+  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .on-photo{text-shadow:0 1px 8px rgba(0,0,0,.45);}
+  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) :is(nav.links a,.phone-line,.phone-line .num,.menu-btn).on-photo,
+  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .phone-line.on-photo .num{color:#fff;}
+  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .lang-switch.on-photo .lang-current{color:#fff;border-color:rgba(255,255,255,.8);}
+  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .btn-outline.on-photo{color:#fff;border-color:rgba(255,255,255,.8);}
   nav.links a{font-size:.92rem;font-weight:500;color:var(--ink-soft);transition:color .15s;}
   nav.links a:hover{color:var(--wood-dark);}
   .nav-cta{display:flex;align-items:center;gap:18px;}
@@ -138,7 +142,7 @@
 
   /* Sprachwahl: nur aktuelle Sprache sichtbar, Klick öffnet die Liste (Aufbau per main.js) */
   .lang-switch.is-dropdown{position:relative;display:block;border:none;border-radius:0;padding:0;}
-  .lang-current{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.03em;color:var(--wood-dark);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;transition:border-color .15s;}
+  .lang-current{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.03em;color:var(--wood-dark);background:none;border:1px solid var(--wood-dark);border-radius:999px;padding:7px 12px;cursor:pointer;transition:border-color .15s;}
   .lang-current:hover,.lang-switch.open .lang-current{border-color:var(--wood-dark);}
   .lang-current .lc-name{display:none;}
   .lang-current svg{width:10px;height:10px;transition:transform .25s;}
