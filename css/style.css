@@ -178,7 +178,8 @@
   }
   @media(min-width:901px){ .hero-content{padding-top:110px;} }
   .hero-logo{width:240px;max-width:70%;height:auto;margin-bottom:32px;}
-  .hero-content h1{font-size:clamp(2.6rem, 4.4vw, 4.2rem);line-height:1.08;margin-top:14px;max-width:560px;}
+  /* max. 3.6rem: "Schreinerarbeiten" behält so überall mind. ~80px Abstand zum Foto */
+  .hero-content h1{font-size:clamp(2.6rem, 3.9vw, 3.6rem);line-height:1.08;margin-top:14px;max-width:560px;}
   /* Luxemburgisch: "Schräineraarbechten" ist ein sehr langes Wort, Schrift etwas kleiner, damit es nie unter das Foto läuft */
   html[lang="lb"] .hero-content h1{font-size:clamp(2.4rem, 3.4vw, 3.15rem);max-width:none;}
   .hero-content .eyebrow{display:flex;align-items:center;gap:14px;}
@@ -517,6 +518,7 @@
     .steps{grid-template-columns:1fr 1fr;}
     .contact-grid{grid-template-columns:1fr;}
     .contact-grid>form{order:-1;}  /* Handy: Anfrageformular vor den Adressen */
+    .about-img.reveal.pre{opacity:1;transform:none;transition:none;}  /* Handy: Bild unter dem Hero ohne Einblenden */
     .footer-grid{grid-template-columns:1fr 1fr;}
   }
   @media(max-width:600px){
