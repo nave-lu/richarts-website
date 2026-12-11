@@ -109,7 +109,29 @@
     padding:48px 56px 48px max(28px, calc((100vw - 1180px) / 2 + 28px));
   }
   .hero-logo{width:240px;max-width:70%;height:auto;margin-bottom:32px;}
-  .hero-content h1{font-size:clamp(2.1rem, 3.3vw, 3.1rem);margin-top:12px;max-width:620px;}
+  .hero-content h1{font-size:clamp(2.6rem, 4.4vw, 4.2rem);line-height:1.08;margin-top:14px;max-width:560px;}
+  /* "nach Maß" kursiv in Gold, mit Bleistiftstrich darunter */
+  .hero-content h1 em{font-style:italic;font-weight:500;color:var(--wood);
+    background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 94%/100% 2px;padding-bottom:4px;}
+  .hero-content .eyebrow{display:flex;align-items:center;gap:14px;}
+  .hero-content .eyebrow::before{content:"";width:40px;height:1px;background:var(--gold);}
+  /* Einblenden beim Laden: links gestaffelt, Foto öffnet sich von rechts */
+  @media (prefers-reduced-motion:no-preference){
+    .hero-content>*{animation:heroUp .8s cubic-bezier(.2,.7,.2,1) both;}
+    .hero-content>:nth-child(2){animation-delay:.12s}
+    .hero-content>:nth-child(3){animation-delay:.24s}
+    .hero-content>:nth-child(4){animation-delay:.4s}
+    .hero-content>:nth-child(5){animation-delay:.55s}
+    .hero-content .eyebrow::before{animation:heroLine .8s .3s cubic-bezier(.2,.7,.2,1) both;}
+    .hero-content h1 em{animation:heroDraw .9s 1s cubic-bezier(.6,0,.2,1) both;}
+    .hero-media{animation:heroOpen 1.3s cubic-bezier(.7,0,.2,1) both;}
+    .hero-media img{animation:heroZoom 2.4s cubic-bezier(.2,.7,.2,1) both;}
+  }
+  @keyframes heroUp{from{opacity:0;transform:translateY(22px)}}
+  @keyframes heroLine{from{width:0}}
+  @keyframes heroDraw{from{background-size:0 2px}}
+  @keyframes heroOpen{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes heroZoom{from{transform:scale(1.12)}}
   .hero-actions{display:flex;gap:16px;margin-top:32px;flex-wrap:wrap;}
   .hero-facts{
     display:flex;gap:40px;margin-top:40px;flex-wrap:wrap;
@@ -378,7 +400,7 @@
     .form-row{grid-template-columns:1fr;}
     .hero{min-height:0;}
     .hero-content{padding-top:56px;padding-bottom:40px;}
-    .hero-content h1{font-size:1.9rem;}
+    .hero-content h1{font-size:clamp(1.8rem, 8vw, 2.4rem);overflow-wrap:break-word;}
     .hero-actions{margin-top:22px;}
     .hero-facts{
       display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;
