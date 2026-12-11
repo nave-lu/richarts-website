@@ -67,6 +67,9 @@
   }
   .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1180px;margin:0 auto;}
   .logo{display:flex;align-items:center;}
+  /* Startseite: Kopfzeile folgt dem Split-Hero (links bündig mit dem Text, rechts bis zum Bildrand),
+     damit sie auf breiten Bildschirmen nicht als schmale Insel in der Mitte steht */
+  body:has(.hero) .nav{max-width:none;padding-left:max(28px, calc((100vw - 1180px) / 2 + 28px));padding-right:40px;}
   .logo-img{height:42px;width:auto;display:block;}
   nav.links{display:flex;gap:32px;align-items:center;flex-wrap:wrap;}
   nav.links a{font-size:.92rem;font-weight:500;color:var(--ink-soft);transition:color .15s;}
