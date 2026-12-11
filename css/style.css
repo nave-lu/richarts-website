@@ -192,7 +192,14 @@
     .hero{grid-template-columns:1fr;min-height:0;}
     .hero-content{padding:36px 28px 40px;}
     .hero-logo{width:220px;margin-bottom:32px;}
-    .hero-media{order:-1;height:42vh;border-bottom-left-radius:80px;}
+    .hero-media{order:-1;height:52vh;border-bottom-left-radius:80px;}
+    .hero .hero-facts{display:none;}
+    /* Startseite Handy: Foto ganz oben, Menü-Symbol direkt auf dem Foto, Leiste erst beim Scrollen */
+    body:has(.hero) header{position:fixed;left:0;right:0;background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;
+      transition:background-color .3s ease, border-color .3s ease;}
+    body:has(.hero) header.scrolled,body:has(.hero) header:has(.mobile-panel.open){background:rgba(247,242,234,.94);border-bottom-color:var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+    body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .menu-btn{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);}
+    .menu-btn{transition:color .3s ease;}
   }
 
   section{padding:96px 0;}

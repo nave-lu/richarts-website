@@ -282,6 +282,14 @@
     });
   }
 
+  // Startseite: Leiste oben erst nach dem ersten Scrollen einblenden (auf dem Handy liegt sie sonst transparent über dem Foto)
+  var hdr = document.querySelector('header');
+  if(hdr && document.querySelector('.hero')){
+    var setScrolled = function(){ hdr.classList.toggle('scrolled', window.scrollY > 24); };
+    window.addEventListener('scroll', setScrolled, {passive:true});
+    setScrolled();
+  }
+
   // Startseite: Header-Logo ausblenden, solange das grosse Logo im Hero sichtbar ist
   var heroLogo = document.querySelector('.hero-logo');
   var siteHeader = document.querySelector('header');
