@@ -13,16 +13,12 @@
     --shadow: 0 20px 40px -20px rgba(61,43,31,0.35);
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;
-    /* Überscrollen (Trackpad/Handy): oben hell, unten braun wie der Footer.
-       Obere Bildschirmhälfte creme, Rest braun; "fixed" hält das am Bildschirm fest */
-    background:#241811 linear-gradient(#f7f2ea,#f7f2ea) no-repeat 0 0/100% 50%;background-attachment:fixed;}
+  html{scroll-behavior:smooth;}
   body{
     margin:0;
     font-family:'Outfit',system-ui,sans-serif;
     color:var(--ink);
-    /* Grundfarbe braun (manche Browser nehmen sie fürs Überscrollen), sichtbar bleibt creme bis zum Footer */
-    background:#241811 linear-gradient(var(--cream),var(--cream)) no-repeat top/100% calc(100% - 120px);
+    background:var(--cream);
     line-height:1.6;
   }
   h1,h2,h3,.serif{
