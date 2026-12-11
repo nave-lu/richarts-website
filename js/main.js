@@ -128,7 +128,7 @@
       if(e.key === 'Escape' && !lightbox.hidden){ closeLightbox(); }
     });
   }
-  document.querySelectorAll('.project-images img').forEach(function(img){
+  document.querySelectorAll('.project-images img, .history-photo img').forEach(function(img){
     img.addEventListener('click', function(){ openLightbox(img.src, img.alt); });
   });
 

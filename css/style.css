@@ -361,25 +361,45 @@
   .direct-line{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap;}
   .direct-line a{font-weight:700;font-size:1rem;color:#fff;border-bottom:2px solid var(--gold);padding-bottom:2px;}
 
-  .history-gallery{background:var(--cream-2);padding:8px 0 88px;}
-  .history-grid{
-    display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
-    gap:56px 40px;padding-top:24px;
-  }
-  .history-photo{
-    background:var(--paper);padding:10px 10px 14px;
-    border-radius:4px;box-shadow:0 14px 28px rgba(61,43,31,0.22);
-    transform:rotate(-2deg);align-self:start;
-  }
-  .history-grid .history-photo:nth-child(even){transform:rotate(1.8deg);}
-  .history-grid .history-photo:nth-child(3n){transform:rotate(-1.2deg);}
-  .history-photo img{
-    display:block;width:100%;border-radius:2px;
-    filter:sepia(.2) contrast(1.02);
-  }
-  .history-photo figcaption{
-    margin-top:10px;font-family:'Lora',serif;font-style:italic;
-    font-size:.85rem;line-height:1.45;color:var(--ink-soft);text-align:center;
+  /* GESCHICHTE: Zeitstrahl mit Fotos im Polaroid-Stil */
+  .history-gallery{background:var(--cream-2);padding:40px 0 100px;}
+  .t-hint{text-align:center;font-size:.85rem;color:var(--ink-soft);margin-bottom:56px;}
+  .timeline{position:relative;max-width:1040px;margin:0 auto;}
+  .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(var(--gold),rgba(182,129,63,.15));}
+  .t-item{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:110px;align-items:center;margin-bottom:90px;}
+  .t-item::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:var(--cream-2);border:2px solid var(--gold);transform:translate(-50%,-50%);}
+  .t-item:nth-child(even) .history-photo{order:2;justify-self:start;transform:rotate(1.8deg);}
+  .t-item:nth-child(even) .t-text{text-align:right;}
+  .t-item:nth-child(even) .t-text p{margin-left:auto;}
+  .history-photo{justify-self:end;width:fit-content;max-width:420px;margin:0;
+    background:var(--paper);padding:12px 12px 34px;border-radius:3px;
+    box-shadow:0 18px 36px -12px rgba(61,43,31,.35);transform:rotate(-2deg);
+    cursor:zoom-in;transition:transform .35s ease, box-shadow .35s ease;}
+  .t-item .history-photo:hover{transform:rotate(0) scale(1.03);box-shadow:0 26px 50px -14px rgba(61,43,31,.45);}
+  .history-photo img{display:block;width:auto;max-width:100%;height:auto;max-height:460px;border-radius:2px;filter:sepia(.2) contrast(1.02);}
+  .t-text .eyebrow{font-size:.78rem;}
+  .t-text h2{font-size:clamp(1.5rem,2.4vw,2.05rem);color:var(--wood-dark);margin-top:10px;}
+  .t-text p{color:var(--ink-soft);margin-top:12px;max-width:380px;}
+  .t-today{grid-template-columns:1fr;margin:0;padding-top:20px;background:var(--cream-2);}
+  .t-today::after{top:0;background:var(--gold);}
+  .t-today .t-text,.t-item.t-today:nth-child(even) .t-text{text-align:center;}
+  .t-today .t-text p{margin:12px auto 0;}
+  .t-today h2{font-size:clamp(1.7rem,3vw,2.5rem);}
+  .t-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
+  @media(max-width:760px){
+    .timeline::before{left:7px;}
+    .t-item{grid-template-columns:1fr;row-gap:22px;padding-left:36px;margin-bottom:64px;}
+    .t-item::after{left:7px;top:14px;}
+    .t-item:nth-child(even) .history-photo{order:0;justify-self:start;}
+    .t-item:nth-child(even) .t-text{text-align:left;}
+    .t-item:nth-child(even) .t-text p{margin-left:0;}
+    .history-photo{justify-self:start;max-width:100%;}
+    .history-photo img{max-height:380px;}
+    .t-today{padding-top:0;}
+    .t-today .t-text,.t-item.t-today:nth-child(even) .t-text{text-align:left;}
+    .t-today .t-text p{margin-left:0;}
+    .t-actions{justify-content:flex-start;}
+    .t-hint{margin-bottom:36px;}
   }
 
   form.contact-form{
