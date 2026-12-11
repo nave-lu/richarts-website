@@ -72,6 +72,25 @@
   body:has(.hero) .nav{max-width:none;padding-left:max(28px, calc((100vw - 1180px) / 2 + 28px));padding-right:40px;}
   .logo-img{height:42px;width:auto;display:block;}
   nav.links{display:flex;gap:32px;align-items:center;flex-wrap:wrap;}
+  /* Startseite: Foto reicht bis ganz oben, die Leiste erscheint erst beim Scrollen (Klasse .scrolled per main.js) */
+  body:has(.hero) header{position:fixed;left:0;right:0;background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;
+    transition:background-color .3s ease, border-color .3s ease;}
+  body:has(.hero) header.scrolled,body:has(.hero) header:has(.mobile-panel.open){background:rgba(247,242,234,.94);border-bottom-color:var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+  /* Desktop: Menüpunkte links ausrichten; solange das kleine Logo ausgeblendet ist, nimmt es keinen Platz ein,
+     so bleiben die Menüpunkte über dem hellen Teil und nur Sprache/Telefon/Button liegen auf dem Foto */
+  @media(min-width:981px){
+    body:has(.hero) nav.links{gap:28px;margin-left:40px;margin-right:auto;transition:margin-left .4s ease;}
+    body:has(.hero) header .logo{max-width:180px;overflow:hidden;transition:opacity .25s ease, max-width .4s ease;}
+    body:has(.hero) header.logo-hidden .logo{max-width:0;}
+    body:has(.hero) header.logo-hidden nav.links{margin-left:0;}
+  }
+  /* was oben auf dem Foto liegt (.on-photo per main.js), wird weiss, solange die Leiste fehlt */
+  nav.links a,.phone-line,.phone-line .num,.lang-current,.nav-cta .btn-outline,.menu-btn{transition:color .3s ease, border-color .3s ease, background-color .3s ease;}
+  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .on-photo{text-shadow:0 1px 8px rgba(0,0,0,.45);}
+  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) :is(nav.links a,.phone-line,.phone-line .num,.menu-btn).on-photo,
+  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .phone-line.on-photo .num{color:#fff;}
+  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .lang-switch.on-photo .lang-current{color:#fff;border-color:rgba(255,255,255,.6);}
+  body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .btn-outline.on-photo{color:#fff;border-color:rgba(255,255,255,.8);}
   nav.links a{font-size:.92rem;font-weight:500;color:var(--ink-soft);transition:color .15s;}
   nav.links a:hover{color:var(--wood-dark);}
   .nav-cta{display:flex;align-items:center;gap:18px;}
@@ -147,7 +166,7 @@
   .hero{
     display:grid;
     grid-template-columns:1.05fr 1fr;
-    min-height:calc(100vh - 76px);
+    min-height:100vh;
     padding:0;
     background:var(--cream);
   }
@@ -156,6 +175,7 @@
     /* linke Kante bündig mit .wrap */
     padding:48px 56px 48px max(28px, calc((100vw - 1180px) / 2 + 28px));
   }
+  @media(min-width:901px){ .hero-content{padding-top:110px;} }
   .hero-logo{width:240px;max-width:70%;height:auto;margin-bottom:32px;}
   .hero-content h1{font-size:clamp(2.6rem, 4.4vw, 4.2rem);line-height:1.08;margin-top:14px;max-width:560px;}
   .hero-content .eyebrow{display:flex;align-items:center;gap:14px;}
@@ -194,12 +214,6 @@
     .hero-logo{width:220px;margin-bottom:32px;}
     .hero-media{order:-1;height:52vh;border-bottom-left-radius:80px;}
     .hero .hero-facts{display:none;}
-    /* Startseite Handy: Foto ganz oben, Menü-Symbol direkt auf dem Foto, Leiste erst beim Scrollen */
-    body:has(.hero) header{position:fixed;left:0;right:0;background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;
-      transition:background-color .3s ease, border-color .3s ease;}
-    body:has(.hero) header.scrolled,body:has(.hero) header:has(.mobile-panel.open){background:rgba(247,242,234,.94);border-bottom-color:var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
-    body:has(.hero) header:not(.scrolled):not(:has(.mobile-panel.open)) .menu-btn{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);}
-    .menu-btn{transition:color .3s ease;}
   }
 
   section{padding:96px 0;}

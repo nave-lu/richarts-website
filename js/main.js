@@ -288,6 +288,20 @@
     var setScrolled = function(){ hdr.classList.toggle('scrolled', window.scrollY > 24); };
     window.addEventListener('scroll', setScrolled, {passive:true});
     setScrolled();
+    // Kopfzeilen-Elemente, die über dem Foto liegen, markieren (werden dort weiss)
+    var heroPhoto = document.querySelector('.hero-media');
+    var markOnPhoto = function(){
+      if(!heroPhoto) return;
+      var photoLeft = heroPhoto.getBoundingClientRect().left;
+      hdr.querySelectorAll('nav.links a, .nav-cta > *').forEach(function(el){
+        var r = el.getBoundingClientRect();
+        el.classList.toggle('on-photo', r.width > 0 && r.left + r.width / 2 > photoLeft);
+      });
+    };
+    markOnPhoto();
+    window.addEventListener('resize', markOnPhoto);
+    window.addEventListener('load', markOnPhoto);
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(markOnPhoto); }
   }
 
   // Startseite: Header-Logo ausblenden, solange das grosse Logo im Hero sichtbar ist
@@ -296,6 +310,8 @@
   if(heroLogo && siteHeader && 'IntersectionObserver' in window){
     new IntersectionObserver(function(e){
       siteHeader.classList.toggle('logo-hidden', e[0].isIntersecting);
+      // Menüpunkte verschieben sich dabei: Lage über dem Foto nach der Bewegung neu bestimmen
+      if(typeof markOnPhoto === 'function'){ setTimeout(markOnPhoto, 450); }
     }).observe(heroLogo);
   }
 })();
