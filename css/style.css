@@ -226,11 +226,9 @@
   .service-body{padding:22px 22px 26px;flex:1;display:flex;flex-direction:column;}
   .service-body h3{font-size:1.2rem;}
   .service-body p{color:var(--ink-soft);font-size:.92rem;margin-top:10px;flex:1;}
-  .service-link{margin-top:14px;font-size:.85rem;font-weight:700;color:var(--wood-dark);display:inline-flex;align-items:center;gap:6px;
-    padding-bottom:3px;background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1.5px;transition:background-size .35s ease;}
-  .service-link span{transition:transform .3s ease;}
-  .service-link:hover,.service-link:focus-visible{background-size:100% 1.5px;}
-  .service-link:hover span,.service-link:focus-visible span{transform:translateX(4px);}
+  /* gleicher Hover wie "← Zurück zur Galerie": Farbe wechselt auf Holzbraun */
+  .service-link{margin-top:14px;font-size:.85rem;font-weight:700;color:var(--wood-dark);display:inline-flex;align-items:center;gap:6px;}
+  .service-link:hover{color:var(--wood);}
 
   /* MATERIALS STRIP */
   .materials{background:var(--wood-dark);color:#f3e9da;padding:56px 0;}
@@ -523,3 +521,15 @@
     .project-nav-label{display:none;}
     .project-nav-link{font-size:1.3rem;max-width:none;}
   }
+
+  /* IMPRESSUM / DATENSCHUTZ */
+  .legal{background:var(--paper);padding:8px 0 100px;}
+  .legal-body{max-width:760px;}
+  .legal-body h2{font-size:1.25rem;color:var(--wood-dark);margin:40px 0 10px;}
+  .legal-body p{color:var(--ink-soft);margin:0 0 12px;}
+  .legal-body a{color:var(--wood-dark);text-decoration:underline;text-underline-offset:3px;}
+  .legal-body a:hover{color:var(--wood);}
+  .legal-lead{font-size:1.08rem;}
+  .legal-date{margin-top:36px!important;font-size:.85rem;}
+  .legal .todo{background:#f3dfae;color:var(--wood-dark);padding:1px 7px;border-radius:4px;font-size:.88em;}
+  .footer-legal a{color:inherit;}
