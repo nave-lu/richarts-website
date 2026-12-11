@@ -59,6 +59,48 @@
     });
   }
 
+  // Sprachwahl als Dropdown: nur aktuelle Sprache zeigen, Klick öffnet die Liste
+  var langNames = {DE:'Deutsch', FR:'Français', EN:'English', LU:'Lëtzebuergesch'};
+  var chevron = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  var langSwitches = document.querySelectorAll('.lang-switch');
+  function closeLangs(except){
+    langSwitches.forEach(function(sw){
+      if(sw === except) return;
+      sw.classList.remove('open');
+      var b = sw.querySelector('.lang-current'); if(b) b.setAttribute('aria-expanded','false');
+    });
+  }
+  langSwitches.forEach(function(sw){
+    var active = sw.querySelector('.lang-link.active');
+    if(!active) return;
+    var code = active.textContent.trim();
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lang-current';
+    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-label', (langNames[code] || code) + ', Sprache wechseln');
+    btn.innerHTML = '<span class="lc-code">' + code + '</span><span class="lc-name">' + (langNames[code] || code) + '</span>' + chevron;
+    var menu = document.createElement('div');
+    menu.className = 'lang-menu';
+    sw.querySelectorAll('.lang-link').forEach(function(a){
+      var c = a.textContent.trim();
+      a.innerHTML = '<span class="code">' + c + '</span>' + (langNames[c] || c);
+      if(a.classList.contains('active')) a.setAttribute('aria-current','true');
+      menu.appendChild(a);
+    });
+    sw.appendChild(btn);
+    sw.appendChild(menu);
+    sw.classList.add('is-dropdown');
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      closeLangs(sw);
+      var isOpen = sw.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function(){ closeLangs(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLangs(); });
+
   // Lightbox (Projektfotos vergrössern)
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');
